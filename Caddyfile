@@ -1,0 +1,14 @@
+{
+	auto_https off
+}
+
+:8080 {
+	encode zstd gzip
+
+	header {
+		Cross-Origin-Opener-Policy same-origin
+		Cross-Origin-Embedder-Policy require-corp
+	}
+
+	reverse_proxy 127.0.0.1:8081
+}
